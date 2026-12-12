@@ -44,7 +44,6 @@ lib/
   works.ts              Selected Works content
   archive.ts            Archive content
   case-study.ts         Shared case study types
-  cursor-preference.ts  Saved "Use default cursor" choice
   smooth-scroll.ts      Access to the site-wide Lenis instance
 public/
   works/<slug>/         Selected Works images

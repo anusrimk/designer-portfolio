@@ -1,5 +1,4 @@
 import Image from "next/image";
-import CursorToggle from "@/components/CursorToggle";
 
 export default function Footer() {
   return (
@@ -43,7 +42,6 @@ export default function Footer() {
 
       <div className="footer-bar">
         <span>© 2026 Anusri Karmokar</span>
-        <CursorToggle />
         <span>WIP 2023–Present ✳</span>
       </div>
     </footer>

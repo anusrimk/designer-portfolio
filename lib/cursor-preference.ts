@@ -25,3 +25,21 @@ export function subscribeToCursor(onChange: () => void) {
   observer.observe(document.documentElement, { attributeFilter: ["data-cursor"] });
   return () => observer.disconnect();
 }
+
+// Same conditions as the media query around the cursor rules in globals.css
+const CURSOR_MEDIA =
+  "(hover: hover) and (pointer: fine) and (forced-colors: none) and (prefers-contrast: no-preference)";
+
+export function canUseCustomCursor() {
+  return !isNativeCursor() && window.matchMedia(CURSOR_MEDIA).matches;
+}
+
+export function subscribeToCustomCursor(onChange: () => void) {
+  const media = window.matchMedia(CURSOR_MEDIA);
+  media.addEventListener("change", onChange);
+  const unsubscribe = subscribeToCursor(onChange);
+  return () => {
+    media.removeEventListener("change", onChange);
+    unsubscribe();
+  };
+}

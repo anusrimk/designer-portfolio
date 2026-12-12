@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Outfit } from "next/font/google";
+import CustomCursor from "@/components/CustomCursor";
 import SmoothScroll from "@/components/SmoothScroll";
 import { cursorPreferenceScript } from "@/lib/cursor-preference";
 import "./globals.css";
@@ -40,6 +41,7 @@ export default function RootLayout({
     >
       <body>
         <script dangerouslySetInnerHTML={{ __html: cursorPreferenceScript }} />
+        <CustomCursor />
         <SmoothScroll />
         {children}
       </body>

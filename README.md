@@ -32,11 +32,11 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```
 app/
-  layout.tsx            Root layout: fonts, metadata, smooth scroll
+  layout.tsx            Root layout: fonts, metadata, custom cursor, smooth scroll
   page.tsx              Homepage and all of its GSAP scroll animations
   works/[slug]/         Case study pages for Selected Works
   project/[slug]/       Case study pages for the Archive
-  globals.css           Design tokens, custom cursor and nearly all styles
+  globals.css           Design tokens and nearly all styles
   opengraph-image.tsx   Social preview image (1200×630), generated at build time
 assets/fonts/           .woff fonts for the social preview (next/og can't read woff2)
 components/             Page sections and shared UI

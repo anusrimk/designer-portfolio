@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Outfit } from "next/font/google";
-import CustomCursor from "@/components/CustomCursor";
 import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
@@ -34,7 +33,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${outfit.variable}`}>
       <body>
-        <CustomCursor />
         <SmoothScroll />
         {children}
       </body>

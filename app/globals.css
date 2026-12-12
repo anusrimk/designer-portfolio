@@ -62,49 +62,34 @@ body {
 a { color: inherit; text-decoration: none; }
 
 /* ─── Custom Cursor ─── */
-@media (pointer: fine) {
-  * { cursor: none !important; }
+/* Native CSS cursors, drawn by the browser: a wand, and a snitch over anything
+   clickable. Touch, forced colours and increased contrast keep the system
+   cursor. Never use * or !important here: text fields and disabled controls
+   need their own cursors. data-cursor="native" opts an element (or <html>) out;
+   data-cursor="hover" opts a custom clickable element in. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) and (prefers-contrast: no-preference) {
+  /* Hotspots: the wand's tip (4 4) and the middle of the snitch's ball (24 36).
+     The plain url() is the fallback for browsers without image-set cursors. */
+  html:not([data-cursor="native"]) {
+    cursor: url("/cursors/wand.png") 4 4, auto;
+    cursor: image-set(url("/cursors/wand.png") 1x, url("/cursors/wand@2x.png") 2x) 4 4, auto;
+  }
+  html:not([data-cursor="native"]) :is(
+    a[href]:not([aria-disabled="true"]),
+    button:enabled,
+    [role="button"]:not([aria-disabled="true"], :disabled),
+    summary,
+    label,
+    input[type="checkbox"]:enabled,
+    [data-cursor="hover"]
+  ):not([data-cursor="native"], [data-cursor="native"] *) {
+    cursor: url("/cursors/snitch.png") 24 36, pointer;
+    cursor: image-set(url("/cursors/snitch.png") 1x, url("/cursors/snitch@2x.png") 2x) 24 36, pointer;
+  }
+  /* Disabled controls would otherwise inherit the wand */
+  :disabled, [aria-disabled="true"] { cursor: not-allowed; }
+  [data-cursor="native"] { cursor: auto; }
 }
-.cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 99999;
-  opacity: 0;
-  transform: translate3d(-60px, -60px, 0);
-  width: 0;
-  height: 0;
-  will-change: transform;
-  transition: opacity 0.3s ease;
-}
-/* The div is a zero-size point at the pointer; images are positioned around it */
-.cursor img {
-  position: absolute;
-  display: block;
-  max-width: none; /* Tailwind preflight's 100% would collapse it in the 0-width div */
-  object-fit: contain;
-  transition: opacity 120ms var(--ease-out), transform 120ms var(--ease-out);
-}
-.cursor-wand {
-  width: 48px;
-  height: 48px;
-  left: -24px;
-  top: -24px;
-  /* shift image so the wand tip (upper-left) lands on the pointer */
-  transform: translate(15px, 14px);
-  transform-origin: 9px 10px;
-}
-.cursor-snitch {
-  width: 72px;
-  height: 72px;
-  left: -36px;
-  top: -36px;
-  opacity: 0;
-  transform: scale(0.9);
-}
-.cursor--hover .cursor-wand { opacity: 0; transform: translate(15px, 14px) scale(0.9); }
-.cursor--hover .cursor-snitch { opacity: 1; transform: scale(1); }
 
 /* ─── Grid Overlay ─── */
 .grid-overlay {
@@ -1271,8 +1256,7 @@ body.on-dark .grid-col { border-color: var(--grid-line-dark); }
   .works-row-num,
   .works-row-name,
   .works-row-thumb,
-  .work-detail-image-btn,
-  .cursor img { transition-property: opacity, outline-color; }
+  .work-detail-image-btn { transition-property: opacity, outline-color; }
   .nav-link-item:hover span,
   .works-row:hover .works-row-num,
   .works-row:hover .works-row-name,

@@ -1,18 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
-
-// Same conditions as the media query around the cursor rules in globals.css
-const CURSOR_MEDIA =
-  "(hover: hover) and (pointer: fine) and (forced-colors: none) and (prefers-contrast: no-preference)";
-
-const canUseCustomCursor = () => window.matchMedia(CURSOR_MEDIA).matches;
-
-function subscribeToCursorMedia(onChange: () => void) {
-  const media = window.matchMedia(CURSOR_MEDIA);
-  media.addEventListener("change", onChange);
-  return () => media.removeEventListener("change", onChange);
-}
+import { canUseCustomCursor, subscribeToCustomCursor } from "@/lib/cursor-preference";
 
 // Anything that swaps the wand for the snitch. Keep in step with the
 // cursor: none list in globals.css.
@@ -24,7 +13,7 @@ const HOVER_SELECTOR =
 // can't rely on them. Where an element needs its own system cursor (text
 // fields, disabled controls), ours steps aside.
 export default function CustomCursor() {
-  const enabled = useSyncExternalStore(subscribeToCursorMedia, canUseCustomCursor, () => false);
+  const enabled = useSyncExternalStore(subscribeToCustomCursor, canUseCustomCursor, () => false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

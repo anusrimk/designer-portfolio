@@ -858,6 +858,19 @@ body.on-dark .grid-col { border-color: var(--grid-line-dark); }
   border-top: 1px solid rgba(240, 236, 230, 0.06);
   margin-top: var(--sp-2);
 }
+/* Only shown where the custom cursor can appear (see Custom Cursor) */
+.cursor-toggle { display: none; }
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) and (prefers-contrast: no-preference) {
+  .cursor-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    color: rgba(240, 236, 230, 0.6);
+    transition: color 0.2s;
+  }
+  .cursor-toggle:hover { color: var(--text-light); }
+  .cursor-toggle input { accent-color: var(--accent-green); }
+}
 
 /* ─── Logo Strip ─── */
 .logo-strip {

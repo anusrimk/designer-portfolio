@@ -32,8 +32,9 @@ export type CaseStudy = {
   sections: WorkSection[];
   /** The page opening, above the intro. */
   story: {
-    /** `position` is a CSS object-position, for choosing what the crop keeps. */
-    cover?: StoryImage & { position?: string };
+    /** `position` is a CSS object-position, for choosing what the crop
+     *  keeps. `cardPosition` is the same for the tall Archive card. */
+    cover?: StoryImage & { position?: string; cardPosition?: string };
     facts: { label: string; value: string }[];
     stats?: { value: string; label: string }[];
   };

@@ -62,7 +62,7 @@ Case studies are plain data. No component changes are needed to edit or add one.
 - Each case study has a `story` (key facts, plus an optional cover image and headline numbers), an `intro`, and a list of `sections`. `components/CaseStudyStory.tsx` lays them out. Without a cover, the page opens with type only.
 - Sections are made of blocks: `p`, `quote` (a full-width dark statement), `list`, `flow` (steps drawn as a line), `questions` (large, on dark), `contrast` (two panels, e.g. found / changed) and `gallery` (one large image or an even pair, opening in a lightbox).
 - Put images in `public/works/<slug>/` or `public/archive/` and reference them from the root, e.g. `"/archive/banking01.png"`. An optional `thumb` on a Selected Works item shows on hover in the homepage list.
-- The Archive is designed for **exactly four cards** (positions are set per card in `globals.css`, `.archive-item--1` to `--4`).
+- The Archive gallery is designed for **four cards** (four columns in `globals.css`, four flight paths in `app/page.tsx`). Each card shows its cover image, or its `questions` or `flow` if it has none. `cardPosition` on the cover picks what the tall crop keeps.
 - **Renaming a slug changes the URL.** Add a redirect from the old path in `next.config.ts` so shared links keep working.
 - **Resume**: replace `public/Anusri-Karmokar-Resume.pdf` (keep the filename) and every "Download Resume" link picks it up.
 
@@ -80,10 +80,9 @@ Follow [`VOICE.md`](VOICE.md): designer-first positioning, results first, specif
 
 - **Tokens**: `--ease-out` and `--ease-in-out` in `:root` (`app/globals.css`). Use them for new UI motion.
 - **Homepage scroll animations** live in one effect in `app/page.tsx`: works rows, watermark parallax, the morph circle, the dark-zone nav switch, the pinned Archive, and the footer name.
-- **Archive pacing**: the pin length is derived from how far the cards travel. Tune the speed with `CARD_SPEED` in `app/page.tsx` (1 = moves with the page; currently 1.25).
-- **Breakpoint sync**: the pinned Archive only runs at `min-width: 1025px`. The matching stacked layout in `globals.css` (`max-width: 1024px`) must stay its exact complement, or the section pins with nothing moving.
+- **Archive**: `globals.css` holds the finished gallery, and `app/page.tsx` pins it and flies the title and cards in from outside. Tune the length with `end: "+=140%"`, and where each card comes from in `flights`. Below 1025px wide, each card swings in on its own instead.
 - **Smooth scrolling**: `components/SmoothScroll.tsx`, mounted in the root layout. Read the instance with `getLenis()` from `lib/smooth-scroll.ts` (the lightbox uses it to pause scrolling).
-- **Reduced motion** is respected everywhere: no smooth scrolling, no parallax or pinning (the Archive uses its stacked layout), and entrances fade instead of moving.
+- **Reduced motion** is respected everywhere: no smooth scrolling, no parallax or pinning (the Archive gallery is simply there), and entrances fade instead of moving.
 
 ## Deployment
 

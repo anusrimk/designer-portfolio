@@ -173,76 +173,102 @@ export default function Home() {
           }
         );
 
-        // ── Archive: pin + parallax scroll-up items ──
-        // Query is the exact complement of the `max-width: 1024px` /
-        // `prefers-reduced-motion: reduce` block in globals.css that swaps
-        // Archive to the stacked layout (reduced motion never reaches this
-        // point — see the early return above). They must stay in sync: if
-        // both apply at once, CSS `transform: none !important` wins
-        // and the section pins with nothing animating. matchMedia (not a
-        // one-time check) re-evaluates on resize, so dragging the viewport
-        // across the breakpoint rebuilds or tears down the timeline.
+        // ── Archive: cards fly in and settle into the gallery ──
+        // globals.css holds the finished layout, so everything here animates
+        // from somewhere else back to rest. Values are functions so they
+        // recalculate when the window is resized.
         const mm = gsap.matchMedia();
         cleanupFns.push(() => mm.revert());
+        const cards = gsap.utils.toArray<HTMLElement>(".archive-item");
 
-        mm.add("(min-width: 1025px)", () => {
-          // Pin length is derived from how far the cards travel, so their speed
-          // stays tied to the scroll instead of to a fixed pin distance. (A flat
-          // +=50% made each card cross ~1.2 screens in ~0.2 screens of scroll,
-          // about 6.5x the page's speed, so they were gone before you could read
-          // them.) CARD_SPEED is card px per scrolled px: 1 = moves with the
-          // page; a little above 1 keeps a hint of parallax.
-          const CARD_SPEED = 1.25;
-          const CARD_DURATION = 4;
-          // Next card starts when the previous one is ~3/8 of the way up, so
-          // about two cards are on screen at once, on alternating sides.
-          const CARD_STAGGER = 1.5;
-          const cards = gsap.utils.toArray<HTMLElement>(".archive-item");
-          const pinDistance = () => {
-            const tallest = Math.max(...cards.map((c) => c.offsetHeight));
-            const travel = window.innerHeight + tallest + 24;
-            const units = CARD_DURATION + CARD_STAGGER * (cards.length - 1);
-            return Math.round(((units / CARD_DURATION) * travel) / CARD_SPEED);
-          };
+        mm.add("(min-width: 1025px) and (min-height: 600px)", () => {
+          const section = document.querySelector<HTMLElement>("#archive")!;
+          const lockup = document.querySelector<HTMLElement>(".archive-lockup")!;
+          const vw = (n: number) => () => window.innerWidth * n;
+          const vh = (n: number) => () => window.innerHeight * n;
 
-          const archiveTl = gsap.timeline({
+          const tl = gsap.timeline({
             scrollTrigger: {
-              trigger: "#archive",
+              id: "archive",
+              trigger: section,
               start: "top top",
-              end: () => `+=${pinDistance()}`,
+              end: "+=140%",
               pin: true,
-              scrub: 0.3,
+              scrub: 0.5,
               anticipatePin: 1,
-              // The item tweens below travel in `vh`, which GSAP resolves to
-              // pixels once at creation. Without this, resizing the window
-              // (or a mobile URL bar collapsing) leaves the cards animating to
-              // a stale distance and they stop clearing the viewport. It also
-              // re-runs pinDistance() so the pin tracks the new travel.
               invalidateOnRefresh: true,
             },
           });
 
-          // Cards start at translateY(100vh) (see globals.css), so they only
-          // need to travel one viewport plus their own height to clear the top
-          // edge. Travelling a flat -100vh sent them ~36% further than that,
-          // all of it off-screen above, which burned scroll budget and made the
-          // visible pass feel too fast. Function-based so each card uses its
-          // own height, and so the value recomputes on refresh via
-          // invalidateOnRefresh above (a vh constant would fall short on short
-          // viewports, where card height is a bigger share of the screen).
-          const exitY = (i: number, target: HTMLElement) =>
-            -(target.offsetHeight + 24);
+          // The title starts centred at hero size and shrinks up to its place
+          tl.fromTo(
+            lockup,
+            {
+              y: () =>
+                section.offsetHeight / 2 -
+                (lockup.offsetTop + lockup.offsetHeight / 2),
+              scale: 1.85,
+            },
+            { y: 0, scale: 1, duration: 1.2, ease: "power2.inOut" },
+            0
+          );
 
+          // One from each side: left, below, above, right. x and y ease
+          // differently, so the cards swoop in on a curve.
+          const flights = [
+            { x: vw(-0.6), y: vh(0.5), rotation: -32, scale: 0.75 },
+            { x: vw(0.12), y: vh(1.2), rotation: 20, scale: 1.2 },
+            { x: vw(-0.14), y: vh(-1.2), rotation: -18, scale: 1.2 },
+            { x: vw(0.6), y: vh(0.35), rotation: 34, scale: 0.75 },
+          ];
           cards.forEach((card, i) => {
-            archiveTl.to(
+            const from = flights[i % flights.length];
+            const at = 0.05 + i * 0.22;
+            tl.fromTo(card, { x: from.x }, { x: 0, duration: 1.4, ease: "power2.out" }, at)
+              .fromTo(card, { y: from.y }, { y: 0, duration: 1.4, ease: "power3.out" }, at)
+              .fromTo(
+                card,
+                { rotation: from.rotation, scale: from.scale },
+                { rotation: 0, scale: 1, duration: 1.4, ease: "back.out(1.3)" },
+                at
+              );
+          });
+
+          // Hold the finished gallery for a moment before the page moves on
+          tl.to({}, { duration: 0.6 });
+
+          // Tabbing to a card that hasn't arrived yet brings them all in
+          const onFocus = (e: FocusEvent) => {
+            const st = tl.scrollTrigger;
+            if (!st || st.progress > 0.85) return;
+            if (!(e.target as HTMLElement).matches(":focus-visible")) return;
+            if (lenis) lenis.scrollTo(st.end - 1, { immediate: true, force: true });
+            else window.scrollTo(0, st.end - 1);
+          };
+          section.addEventListener("focusin", onFocus);
+          return () => section.removeEventListener("focusin", onFocus);
+        });
+
+        // Tablet and mobile: each card swings in from its side as you reach it
+        mm.add("(max-width: 1024px)", () => {
+          cards.forEach((card, i) => {
+            if (card.getBoundingClientRect().top < window.innerHeight) return;
+            const side = i % 2 ? 1 : -1;
+            gsap.fromTo(
               card,
-              { y: exitY, duration: CARD_DURATION, ease: "none" },
-              i * CARD_STAGGER
+              { x: side * 90, y: 60, rotation: side * 8, opacity: 0 },
+              {
+                x: 0,
+                y: 0,
+                rotation: 0,
+                opacity: 1,
+                duration: 0.8,
+                ease: "power3.out",
+                scrollTrigger: { trigger: card, start: "top 92%" },
+              }
             );
           });
         });
-
-
 
         // ── About watermark parallax ──
         gsap.to(".about-watermark", {
@@ -276,11 +302,21 @@ export default function Home() {
       // The pin just pushed #about and #contact down the page, so jump again.
       if (hashTarget && atHashTarget) {
         ScrollTrigger.refresh();
+        // "← Archive" goes to the finished gallery, not the start of the flight
+        const archive = ScrollTrigger.getById("archive");
+        const toGallery = archive && hashTarget.id === "archive";
         if (lenis) {
           lenis.resize();
-          lenis.scrollTo(hashTarget, { immediate: true, force: true });
+          lenis.scrollTo(toGallery ? archive.end - 1 : hashTarget, {
+            immediate: true,
+            force: true,
+          });
         } else {
           hashTarget.scrollIntoView();
+        }
+        if (toGallery) {
+          ScrollTrigger.update();
+          archive.getTween()?.progress(1);
         }
       }
     }

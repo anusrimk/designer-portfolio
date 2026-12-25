@@ -512,21 +512,31 @@ html[data-theme="dark"] .theme-toggle-rays {
 }
 
 /* ─── Archive ─── */
+/* This is the finished gallery. On larger screens app/page.tsx pins it and flies
+   the title and cards in from elsewhere; without that, it simply sits here. */
 #archive {
-  /* Soft glows give the glass cards something to blur as they pass over */
   background:
     radial-gradient(38% 46% at 18% 32%, rgba(92, 219, 106, 0.07), transparent 70%),
     radial-gradient(34% 42% at 82% 68%, rgba(240, 236, 230, 0.06), transparent 70%),
     var(--bg-footer);
   color: var(--text-light);
   height: 100vh;
-  padding: 0;
+  min-height: 600px;
+  padding: calc(56px + var(--sp-8)) var(--pad-x) var(--sp-8);
   position: relative;
   overflow: hidden;
   z-index: 11;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: var(--sp-8);
+}
+.archive-lockup {
+  position: relative;
+  font-size: clamp(44px, 5vw, 76px);
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
 }
 .archive-watermark {
   position: absolute;
@@ -536,59 +546,45 @@ html[data-theme="dark"] .theme-toggle-rays {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 700;
-  font-size: clamp(120px, 22vw, 340px);
+  font-size: 2.4em;
   color: transparent;
   -webkit-text-stroke: 1px rgba(240, 236, 230, 0.18);
-  pointer-events: none;
   user-select: none;
-  white-space: nowrap;
-  z-index: 1;
 }
-.archive-title-wrap {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  pointer-events: none;
-  white-space: nowrap;
-}
+.archive-title-wrap { position: relative; }
 .archive-title {
-  font-family: var(--font-sans);
   font-weight: 900;
-  font-size: var(--type-hero);
-  line-height: 1;
-  color: var(--text-light);
+  font-size: 1em;
   letter-spacing: -0.02em;
 }
-.archive-items-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
+
+.archive-gallery {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1680px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-3);
+  --hang: 28px; /* every other card hangs a little lower */
 }
-.archive-item {
-  position: absolute;
-  top: 0;
-  width: 38%;
-  border-radius: 16px;
+.archive-item { min-width: 0; min-height: 0; margin-bottom: var(--hang); }
+.archive-item:nth-child(even) { margin: var(--hang) 0 0; }
+.archive-card {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  isolation: isolate;
-  will-change: transform;
-  display: block;
-  pointer-events: auto;
-  cursor: pointer;
-  /* Frosted glass: a faint sheen from the top-left over a translucent fill */
-  background:
-    radial-gradient(120% 90% at 0% 0%, rgba(240, 236, 230, 0.10), transparent 55%),
-    linear-gradient(160deg, rgba(240, 236, 230, 0.07), rgba(240, 236, 230, 0.02));
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
-  box-shadow:
-    inset 0 1px 0 rgba(240, 236, 230, 0.14),
-    0 24px 48px -24px rgba(0, 0, 0, 0.8);
+  border-radius: 16px;
+  background: #1B1510;
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.8);
+  container-type: inline-size;
+  transition: transform 300ms var(--ease-out);
 }
-/* Light-catching edge: bright at the top-left, fading out, with a hint of
-   the accent green at the bottom-right (a 1px gradient ring via mask) */
-.archive-item::before {
+/* Light-catching edge: bright at the top-left, a hint of green at the bottom-right */
+.archive-card::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -605,68 +601,66 @@ html[data-theme="dark"] .theme-toggle-rays {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-  z-index: 1;
 }
-/* Hover glow, faded in from the bottom-right corner */
-.archive-item::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(70% 60% at 100% 100%, rgba(92, 219, 106, 0.14), transparent 70%);
-  opacity: 0;
-  transition: opacity 300ms var(--ease-out);
-  pointer-events: none;
-  z-index: -1;
+.archive-card-art {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
-.archive-item--1 { left: 8%;  transform: translateY(100vh); }
-.archive-item--2 { left: 54%; transform: translateY(100vh); }
-.archive-item--3 { left: 12%; transform: translateY(100vh); }
-.archive-item--4 { left: 54%; transform: translateY(100vh); }
-.archive-item-body { padding: var(--sp-6); }
-.archive-item-title {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: clamp(19px, 2vw, 23px);
-  color: var(--text-light);
-  margin-bottom: var(--sp-2);
+.archive-card-art img { object-fit: cover; transition: transform 500ms var(--ease-out); }
+.archive-art-questions,
+.archive-art-flow {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--sp-6);
+  list-style: none;
 }
-.archive-item-desc {
-  font-size: clamp(14px, 1.5vw, 16px);
-  line-height: 1.6;
-  color: rgba(240, 236, 230, 0.72);
-}
-.archive-item-num {
+.archive-art-questions {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(12px, 1.2vw, 14px);
+  font-size: clamp(20px, 9.5cqi, 34px);
+  line-height: 1.12;
+}
+.archive-art-flow { font-size: clamp(14px, 5.6cqi, 19px); font-weight: 500; line-height: 1.2; }
+.archive-art-flow li { position: relative; flex: 1; padding-left: 28px; }
+.archive-art-flow li:last-child { flex: none; }
+.archive-art-flow li::before,
+.archive-art-flow li:not(:last-child)::after { content: ""; position: absolute; background: var(--text-light); }
+.archive-art-flow li::before { top: 0.15em; left: 0; width: 11px; height: 11px; border-radius: 50%; }
+.archive-art-flow li:last-child::before { background: var(--accent-green); }
+.archive-art-flow li:not(:last-child)::after { top: calc(0.15em + 11px); bottom: -0.15em; left: 5px; width: 1px; opacity: 0.5; }
+
+.archive-card-body {
+  padding: var(--sp-4) calc(var(--sp-6) + 32px) var(--sp-6) var(--sp-6);
+  border-top: 1px solid rgba(240, 236, 230, 0.1);
+}
+.archive-card-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--type-sm);
   color: var(--accent-green);
-  letter-spacing: 0.05em;
-  margin-bottom: var(--sp-2);
 }
-.archive-item-detail {
-  font-size: clamp(13px, 1.3vw, 15px);
-  color: rgba(240, 236, 230, 0.6);
-  margin-bottom: var(--sp-4);
+.archive-card-title { margin: 2px 0 6px; font-size: clamp(17px, 1.6vw, 22px); font-weight: 700; line-height: 1.2; }
+.archive-card-detail { font-size: var(--type-sm); line-height: 1.45; color: rgba(240, 236, 230, 0.66); }
+.archive-card-arrow {
+  position: absolute;
+  right: var(--sp-6);
+  bottom: var(--sp-6);
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0.6;
+  transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out);
 }
-.archive-item-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: var(--sp-4);
-  font-size: var(--type-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(240, 236, 230, 0.55);
-  transition: color 200ms var(--ease-out);
-}
-.archive-item-cta-arrow {
-  display: inline-block;
-  transition: transform 200ms var(--ease-out);
-}
+.archive-item:focus-visible { outline: 2px solid var(--text-light); outline-offset: 4px; border-radius: 16px; }
+.archive-item:active .archive-card { transform: scale(0.98); }
 @media (hover: hover) and (pointer: fine) {
-  .archive-item:hover::after { opacity: 1; }
-  .archive-item:hover .archive-item-cta { color: var(--text-light); }
-  .archive-item:hover .archive-item-cta-arrow { transform: translate(2px, -2px); }
+  .archive-item:hover .archive-card { transform: translateY(-8px); }
+  .archive-item:hover .archive-card-art img { transform: scale(1.04); }
+  .archive-item:hover .archive-card-arrow { transform: translate(2px, -2px); opacity: 1; }
+  .archive-item:active .archive-card { transform: scale(0.98); }
 }
 
 /* ─── About ─── */
@@ -1445,44 +1439,15 @@ html[data-theme="dark"] .theme-toggle-rays {
   }
 }
 
-/* Archive: simple layout on tablet + mobile, and for reduced motion
-   (matches the GSAP matchMedia query in app/page.tsx) */
-@media (max-width: 1024px), (prefers-reduced-motion: reduce) {
-  #archive {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: auto;
-    min-height: unset;
-    padding: var(--pad-y-sm) var(--pad-x) var(--pad-y-md);
-    overflow: visible;
-  }
-  .archive-watermark { display: none; }
-  .archive-title-wrap {
-    position: static;
-    text-align: center;
-    white-space: normal;
-    width: 100%;
-    margin-bottom: var(--sp-8);
-    pointer-events: auto;
-  }
-  .archive-items-layer {
-    position: static;
-    inset: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--sp-6);
-    width: 100%;
-    pointer-events: auto;
-  }
-  .archive-item {
-    position: relative; /* keeps the ::before edge and ::after glow anchored */
-    width: 100%;
-    max-width: 540px;
-    transform: none !important;
-    left: auto !important;
-  }
+/* Archive: a pair of columns on tablet, one on mobile */
+@media (max-width: 1024px) {
+  #archive { height: auto; min-height: 0; padding-block: var(--sp-20) var(--pad-y-md); overflow: clip; }
+  .archive-gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 460px; }
+}
+@media (max-width: 640px) {
+  .archive-gallery { grid-template-columns: 1fr; grid-auto-rows: 420px; }
+  .archive-item,
+  .archive-item:nth-child(even) { margin: 0; }
 }
 @media (max-width: 1024px) {
   .about-mark { display: none; }
@@ -1527,7 +1492,10 @@ html[data-theme="dark"] .theme-toggle-rays {
   .nav-link-item:hover span,
   .works-row:hover .works-row-num,
   .works-row:hover .works-row-name,
-  .archive-item:hover .archive-item-cta-arrow { transform: none; }
+  .archive-item .archive-card,
+  .archive-item:hover .archive-card,
+  .archive-item:hover .archive-card-art img,
+  .archive-item:hover .archive-card-arrow { transform: none; }
 }
 @keyframes fade-in {
   from { opacity: 0; }

@@ -234,6 +234,7 @@ export const archiveItems: CaseStudy[] = [
         width: 1482,
         height: 962,
         position: "50% 0",
+        cardPosition: "94% 50%",
       },
       facts: [
         { label: "Role", value: "UI/UX Designer" },
@@ -350,6 +351,7 @@ export const archiveItems: CaseStudy[] = [
         width: 1604,
         height: 1080,
         position: "50% 30%",
+        cardPosition: "50% 50%",
       },
       facts: [
         { label: "Project Type", value: "UI recreation, as a visual design study" },

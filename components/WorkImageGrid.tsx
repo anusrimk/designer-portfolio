@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { getLenis } from "@/lib/smooth-scroll";
 
+const THUMB_SIZES = "(max-width: 768px) 50vw, 33vw";
+
 export default function WorkImageGrid({ images }: { images: string[] }) {
   const [open, setOpen] = useState<string | null>(null);
   // Keeps the lightbox mounted while its exit animation plays
@@ -63,7 +65,7 @@ export default function WorkImageGrid({ images }: { images: string[] }) {
               src={src}
               alt=""
               fill
-              sizes="(max-width: 768px) 50vw, 33vw"
+              sizes={THUMB_SIZES}
               className="work-detail-image"
             />
           </button>
@@ -89,11 +91,22 @@ export default function WorkImageGrid({ images }: { images: string[] }) {
             ×
           </button>
           <div className="lightbox-image-wrap" onClick={(e) => e.stopPropagation()}>
+            {/* The grid's own file (same sizes, so already cached) shows at
+                once; the large version paints over it when it arrives */}
+            <Image
+              src={open}
+              alt=""
+              fill
+              sizes={THUMB_SIZES}
+              loading="eager"
+              className="lightbox-image"
+            />
             <Image
               src={open}
               alt=""
               fill
               sizes="90vw"
+              loading="eager"
               className="lightbox-image"
             />
           </div>

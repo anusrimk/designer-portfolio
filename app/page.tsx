@@ -37,6 +37,22 @@ export default function Home() {
       const lenis = getLenis();
       if (lenis) cleanupFns.push(lenis.on("scroll", ScrollTrigger.update));
 
+      // Is the browser sitting where the URL's #hash put it? Measured before
+      // the Archive pin adds its scroll distance above #about and #contact.
+      const hashTarget = document.getElementById(
+        window.location.hash.slice(1)
+      );
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const atHashTarget =
+        hashTarget !== null &&
+        Math.abs(
+          Math.min(
+            hashTarget.getBoundingClientRect().top + window.scrollY,
+            maxScroll
+          ) - window.scrollY
+        ) < 8;
+
       ctx = gsap.context(() => {
         // Hero name stagger is a CSS animation (globals.css, .hero-name .char)
         // so it runs from first paint instead of after this chunk loads.
@@ -244,6 +260,17 @@ export default function Home() {
           },
         });
       });
+
+      // The pin just pushed #about and #contact down the page, so jump again.
+      if (hashTarget && atHashTarget) {
+        ScrollTrigger.refresh();
+        if (lenis) {
+          lenis.resize();
+          lenis.scrollTo(hashTarget, { immediate: true, force: true });
+        } else {
+          hashTarget.scrollIntoView();
+        }
+      }
     }
 
     initAnimations();

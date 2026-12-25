@@ -1,4 +1,4 @@
-import Image from "next/image";
+import HeroPortrait from "@/components/HeroPortrait";
 
 // `offset` continues the stagger index (--i) across both words of the name
 function splitChars(text: string, offset = 0) {
@@ -29,18 +29,7 @@ export default function Hero() {
           <span className="hero-plus">+</span>
           <p>Designer with strengths in UI/UX, product thinking, and web experiences. Building at the intersection of design and AI.</p>
         </div>
-        <div className="hero-image">
-          <div className="hero-image-placeholder">
-            <Image
-              src="/asciinator_20Aug_001.png"
-              alt="Anusri Karmokar"
-              fill
-              sizes="(max-width: 768px) 100vw, 33vw"
-              className="hero-image-img"
-              priority
-            />
-          </div>
-        </div>
+        <HeroPortrait />
         <div className="hero-location">
           Based in Mumbai, making things since 2023.<br />
           Currently somewhere between Figma, FigJam, caffeine,<br />

@@ -80,6 +80,7 @@ Follow [`VOICE.md`](VOICE.md): designer-first positioning, results first, specif
 
 - **Tokens**: `--ease-out` and `--ease-in-out` in `:root` (`app/globals.css`). Use them for new UI motion.
 - **Homepage scroll animations** live in one effect in `app/page.tsx`: works rows, watermark parallax, the morph circle, the dark-zone nav switch, the pinned Archive, and the footer name.
+- **Hero portrait**: `components/HeroPortrait.tsx` cuts the portrait into its characters and draws them on a canvas, so they assemble on load, move away from the wand, and burst on click or tap. It only runs while something is moving. Tune the feel with the constants at the top of the file. If the portrait file changes, update `FILE` and `CELL` to match its size and character grid.
 - **Archive**: `globals.css` holds the finished gallery, and `app/page.tsx` pins it and flies the title and cards in from outside. Tune the length with `end: "+=140%"`, and where each card comes from in `flights`. Below 1025px wide, each card swings in on its own instead.
 - **Smooth scrolling**: `components/SmoothScroll.tsx`, mounted in the root layout. Read the instance with `getLenis()` from `lib/smooth-scroll.ts` (the lightbox uses it to pause scrolling).
 - **Reduced motion** is respected everywhere: no smooth scrolling, no parallax or pinning (the Archive gallery is simply there), and entrances fade instead of moving.

@@ -346,6 +346,7 @@ html[data-theme="dark"] .theme-toggle-rays {
   color: var(--text-muted);
 }
 .hero-image {
+  position: relative;
   margin-top: calc(-1 * var(--sp-12));
 }
 .hero-image-placeholder {
@@ -357,6 +358,24 @@ html[data-theme="dark"] .theme-toggle-rays {
 }
 .hero-image-img {
   object-fit: cover;
+  /* The wait gives HeroPortrait time to take over and assemble the portrait
+     from scattered characters. Without it, the image just fades in. */
+  animation: fade-in 400ms var(--ease-out) 500ms both;
+}
+/* HeroPortrait draws the portrait here, sized to leave room around it. It sits
+   behind the hero text, so flying characters never cover the words. */
+.hero-image-canvas {
+  position: absolute;
+  z-index: -1;
+  max-width: none;
+  color: var(--text);
+  pointer-events: none;
+  visibility: hidden;
+}
+.hero-image-canvas[data-live] { visibility: visible; }
+.hero-image-canvas[data-live] + .hero-image-placeholder .hero-image-img {
+  animation: none;
+  opacity: 0;
 }
 .hero-location {
   font-family: var(--font-serif);
@@ -1474,6 +1493,7 @@ html[data-theme="dark"] .theme-toggle-rays {
 
 /* ─── Reduced motion: keep fades, drop movement ─── */
 @media (prefers-reduced-motion: reduce) {
+  .hero-image-img { animation: none; }
   .hero-name .char { animation-name: fade-in; animation-duration: 400ms; }
   .lightbox-image-wrap { animation-name: fade-in; }
   .lightbox--closing .lightbox-image-wrap { animation-name: fade-out; }

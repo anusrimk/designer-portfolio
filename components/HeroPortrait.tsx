@@ -62,18 +62,18 @@ function createPortrait(img: HTMLImageElement, canvas: HTMLCanvasElement) {
   probe.width = cols * 4;
   probe.height = rows * 4;
   const probeCtx = probe.getContext("2d", { willReadFrequently: true })!;
-  const fileScale = img.naturalWidth / FILE.width;
   probeCtx.imageSmoothingQuality = "high";
+  // Always place the whole image and let the canvas crop it. Picking out part
+  // of it by pixels goes wrong with srcset: on high-density screens the image
+  // reports a smaller natural size than its file has.
+  const probeX = 4 / CELL.width;
+  const probeY = 4 / CELL.height;
   probeCtx.drawImage(
     img,
-    CELL.left * fileScale,
-    CELL.top * fileScale,
-    cols * CELL.width * fileScale,
-    rows * CELL.height * fileScale,
-    0,
-    0,
-    probe.width,
-    probe.height
+    -CELL.left * probeX,
+    -CELL.top * probeY,
+    FILE.width * probeX,
+    FILE.height * probeY
   );
   const alpha = probeCtx.getImageData(0, 0, probe.width, probe.height).data;
   const hasInk = (col: number, row: number) => {

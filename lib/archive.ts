@@ -213,6 +213,20 @@ export const archiveItems: CaseStudy[] = [
     tag: "UI/UX Designer",
     metaLine1: "UI/UX Designer · OPUL",
     metaLine2: "Concept · Web Experience · Information Architecture · UI Design",
+    story: {
+      cover: {
+        src: "/archive/banking03.png",
+        alt: "OPUL page reading “Specially forged for you” above a white bank card in 3D",
+        width: 1482,
+        height: 962,
+        position: "50% 0",
+      },
+      facts: [
+        { label: "Role", value: "UI/UX Designer" },
+        { label: "Project Type", value: "Concept" },
+        { label: "Worked On", value: "Web experience, information architecture, and UI design" },
+      ],
+    },
     intro: [
       {
         type: "p",
@@ -228,8 +242,8 @@ export const archiveItems: CaseStudy[] = [
             text: "OPUL's card does several jobs at once: employee perks, expense management, benefits, and family spending. The challenge was explaining all of that in a few seconds, on a phone as easily as on a laptop, without burying it in a feature list. A visitor needed to quickly answer:",
           },
           {
-            type: "flow",
-            steps: [
+            type: "questions",
+            items: [
               "What is this card?",
               "What can I do with it?",
               "How fast can I start?",
@@ -257,6 +271,28 @@ export const archiveItems: CaseStudy[] = [
               "Desktop and mobile layouts designed side by side",
             ],
           },
+          {
+            type: "gallery",
+            images: [
+              {
+                src: "/archive/banking01.png",
+                alt: "OPUL landing page on desktop and mobile, reading “The first Employee Consumer Card”",
+                width: 2228,
+                height: 1188,
+              },
+            ],
+          },
+          {
+            type: "gallery",
+            images: [
+              {
+                src: "/archive/banking02.png",
+                alt: "OPUL feature grid with tiles for features, onboarding, and family cards",
+                width: 1482,
+                height: 890,
+              },
+            ],
+          },
         ],
       },
       {
@@ -281,14 +317,6 @@ export const archiveItems: CaseStudy[] = [
           {
             type: "p",
             text: "The result is a banking site that feels clear and trustworthy, and still looks like an institution you'd hand your money to.",
-          },
-          {
-            type: "images",
-            images: [
-              "/archive/banking01.png",
-              "/archive/banking02.png",
-              "/archive/banking03.png",
-            ],
           },
         ],
       },

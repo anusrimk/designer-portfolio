@@ -53,12 +53,25 @@ export default function Home() {
           ) - window.scrollY
         ) < 8;
 
+      // Entrances start by hiding their element. Skip that for anything already
+      // on screen or scrolled past (e.g. arriving on /#works), or it flashes.
+      const isPastStart = (selector: string) => {
+        const el = document.querySelector(selector);
+        return (
+          el !== null &&
+          el.getBoundingClientRect().top < window.innerHeight * 0.8
+        );
+      };
+      const skipWorks = isPastStart(".works-list");
+      const skipLogos = isPastStart(".logo-strip");
+      const skipArchiveTitle = isPastStart("#archive");
+
       ctx = gsap.context(() => {
         // Hero name stagger is a CSS animation (globals.css, .hero-name .char)
         // so it runs from first paint instead of after this chunk loads.
 
         // ── Works rows stagger in ──
-        gsap.fromTo(
+        if (!skipWorks) gsap.fromTo(
           ".works-row",
           { y: reduceMotion ? 0 : 40, opacity: 0 },
           {
@@ -89,7 +102,7 @@ export default function Home() {
         });
 
         // ── Logo strip fade ──
-        gsap.fromTo(
+        if (!skipLogos) gsap.fromTo(
           ".logo-strip",
           { opacity: 0 },
           {
@@ -143,7 +156,7 @@ export default function Home() {
         morphTl.to(".morph-shape", { scale: 80, ease: "power2.inOut" });
 
         // ── Archive title entrance ──
-        gsap.fromTo(
+        if (!skipArchiveTitle) gsap.fromTo(
           ".archive-title-wrap",
           { opacity: 0, y: 48 },
           {

@@ -50,6 +50,18 @@
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);   /* on-screen movement */
 }
 
+/* ─── Page transitions ─── */
+/* Crossfade between pages. Browsers without support just navigate. */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: var(--ease-out);
+}
+/* Keep the drawn cursor out of the fade, or it leaves a ghost behind */
+.cursor { view-transition-name: cursor; }
+::view-transition-group(cursor) { display: none; }
+
 /* ─── Reset ─── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: auto; }

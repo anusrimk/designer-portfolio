@@ -67,7 +67,7 @@ html[data-theme="dark"] {
   --surface: rgba(240, 236, 230, 0.07);
   --works-shadow: rgba(0, 0, 0, 0.3);
 }
-html[data-theme-switching] *,
+html[data-theme-switching] *:not(.theme-toggle-icon *),
 html[data-theme-switching] *::before,
 html[data-theme-switching] *::after { transition: none !important; }
 
@@ -247,19 +247,30 @@ body.on-dark .grid-col { border-color: var(--grid-line-dark); }
 @media (hover: hover) and (pointer: fine) {
   .theme-toggle:hover { opacity: 1; }
 }
-.theme-toggle svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+/* Shows the theme you'd switch to: a moon in light, morphing to a sun in dark */
+.theme-toggle-icon { width: 18px; height: 18px; }
+.theme-toggle-icon * { transform-origin: 12px 12px; }
+.theme-toggle-disc {
+  fill: currentColor;
+  transition: transform 450ms var(--ease-in-out);
 }
-/* Shows the theme you'd switch to */
-.theme-toggle-sun,
-html[data-theme="dark"] .theme-toggle-moon { display: none; }
-html[data-theme="dark"] .theme-toggle-sun { display: block; }
+.theme-toggle-bite { transition: transform 450ms var(--ease-in-out); }
+.theme-toggle-rays {
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.6);
+  /* Rays leave quickly, and arrive once the disc has shrunk */
+  transition: opacity 150ms var(--ease-out), transform 250ms var(--ease-out);
+}
+html[data-theme="dark"] .theme-toggle-disc { transform: scale(0.5); }
+html[data-theme="dark"] .theme-toggle-bite { transform: translate(10px, -10px); }
+html[data-theme="dark"] .theme-toggle-rays {
+  opacity: 1;
+  transform: none;
+  transition: opacity 200ms var(--ease-out) 200ms, transform 400ms var(--ease-out) 200ms;
+}
 
 /* ─── Hero ─── */
 .hero {
@@ -1356,6 +1367,9 @@ html[data-theme="dark"] .theme-toggle-sun { display: block; }
   .works-row-thumb,
   .work-detail-image-btn { transition-property: opacity, outline-color; }
   .theme-toggle:active { transform: none; }
+  .theme-toggle-disc,
+  .theme-toggle-bite { transition: none; }
+  html .theme-toggle-rays { transition: opacity 200ms var(--ease-out) !important; }
   .nav-link-item:hover span,
   .works-row:hover .works-row-num,
   .works-row:hover .works-row-name,

@@ -8,7 +8,7 @@ Personal portfolio of Anusri Karmokar, product designer and UX strategist based 
 - **GSAP + ScrollTrigger** for scroll-driven motion on the homepage
 - **Lenis** for smooth scrolling on every page
 - **Tailwind CSS v4**, used mainly for its reset; almost all styling is plain CSS in `app/globals.css`
-- Fonts via `next/font`: Playfair Display (serif) and Outfit (sans)
+- Fonts via `next/font/local`: Playfair Display (serif) and Outfit (sans), bundled in `assets/fonts/` so builds don't depend on Google Fonts
 
 ## Getting started
 
@@ -38,7 +38,7 @@ app/
   project/[slug]/       Case study pages for the Archive
   globals.css           Design tokens and nearly all styles
   opengraph-image.tsx   Social preview image (1200×630), generated at build time
-assets/fonts/           .woff fonts for the social preview (next/og can't read woff2)
+assets/fonts/           Site fonts (.woff2), plus .woff copies for the social preview (next/og can't read woff2)
 components/             Page sections and shared UI
 lib/
   works.ts              Selected Works content

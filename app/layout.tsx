@@ -1,22 +1,26 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import CustomCursor from "@/components/CustomCursor";
 import SmoothScroll from "@/components/SmoothScroll";
 import { cursorPreferenceScript } from "@/lib/cursor-preference";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+// The font files live in the project so builds don't depend on Google Fonts,
+// which has failed a deploy before. They cover Latin characters only.
+const playfair = localFont({
   variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "../assets/fonts/PlayfairDisplay-Variable.woff2", weight: "400 700", style: "normal" },
+    { path: "../assets/fonts/PlayfairDisplay-Italic-Variable.woff2", weight: "400 700", style: "italic" },
+  ],
+  adjustFontFallback: "Times New Roman",
 });
 
-const outfit = Outfit({
+const outfit = localFont({
   variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "700", "800"],
+  src: "../assets/fonts/Outfit-Variable.woff2",
+  weight: "300 800",
 });
 
 export const metadata: Metadata = {

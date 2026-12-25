@@ -558,6 +558,10 @@ html[data-theme="dark"] .theme-toggle-rays {
   letter-spacing: -0.02em;
 }
 
+/* Set by app/page.tsx only while the section is near the screen */
+#archive.is-flying .archive-lockup,
+#archive.is-flying .archive-item { will-change: transform; }
+
 .archive-gallery {
   position: relative;
   flex: 1;

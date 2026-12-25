@@ -200,6 +200,23 @@ export default function Home() {
             },
           });
 
+          // While the section is near, keep the title and cards as ready-made
+          // layers, so the browser moves them instead of redrawing them at
+          // every size. Dropped afterwards to free the memory.
+          ScrollTrigger.create({
+            trigger: section,
+            start: "top 200%",
+            end: () => tl.scrollTrigger!.end + window.innerHeight,
+            toggleClass: "is-flying",
+            onEnter: () => {
+              // Have the images ready before they fly in, not halfway through
+              section.querySelectorAll("img").forEach((img) => {
+                img.loading = "eager";
+                img.decode().catch(() => {});
+              });
+            },
+          });
+
           // The title starts centred at hero size and shrinks up to its place
           tl.fromTo(
             lockup,

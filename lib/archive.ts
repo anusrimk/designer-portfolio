@@ -8,6 +8,13 @@ export const archiveItems: CaseStudy[] = [
     tag: "Product Designer",
     metaLine1: "Product Designer · Momentum Health Club",
     metaLine2: "Design System · Website · Marketing · Brand Experience",
+    story: {
+      facts: [
+        { label: "Role", value: "Product Designer" },
+        { label: "Status", value: "Paused midway" },
+        { label: "Worked On", value: "Design system, website, marketing, and brand experience" },
+      ],
+    },
     intro: [
       {
         type: "p",
@@ -75,7 +82,7 @@ export const archiveItems: CaseStudy[] = [
             text: "A big part of my work was building the design system from scratch: typography, colours, spacing, components, layouts, and interaction patterns.",
           },
           {
-            type: "p",
+            type: "quote",
             text: "The goal: Momentum should feel like one brand, whether someone finds it through the website, an Instagram post, an event poster, or in person.",
           },
         ],
@@ -114,6 +121,13 @@ export const archiveItems: CaseStudy[] = [
     tag: "Product Designer",
     metaLine1: "Product Designer · Surge",
     metaLine2: "Hackathon · AI Sales Performance Assistant",
+    story: {
+      facts: [
+        { label: "Role", value: "Product Designer" },
+        { label: "Project Type", value: "Hackathon" },
+        { label: "Product", value: "AI sales performance assistant" },
+      ],
+    },
     intro: [
       {
         type: "p",
@@ -146,8 +160,8 @@ export const archiveItems: CaseStudy[] = [
             text: "Surge brings performance tracking, call analysis, AI feedback, goal tracking, and insights into one experience. The product helps users answer:",
           },
           {
-            type: "flow",
-            steps: [
+            type: "questions",
+            items: [
               "How did I perform?",
               "What went wrong?",
               "What can I improve?",
@@ -329,6 +343,20 @@ export const archiveItems: CaseStudy[] = [
     tag: "UI Recreation",
     metaLine1: "Visual Design Study · Diagram",
     metaLine2: "UI Recreation · Web Design · Visual System",
+    story: {
+      cover: {
+        src: "/archive/diagram01.png",
+        alt: "Recreated Diagram landing page, with planets orbiting its logo under the line “Design tools from the future”",
+        width: 1604,
+        height: 1080,
+        position: "50% 30%",
+      },
+      facts: [
+        { label: "Project Type", value: "UI recreation, as a visual design study" },
+        { label: "Original Design", value: "Diagram" },
+        { label: "Worked On", value: "Web design and visual system" },
+      ],
+    },
     intro: [
       {
         type: "p",
@@ -361,11 +389,20 @@ export const archiveItems: CaseStudy[] = [
             text: "Three screens rebuilt in Figma from the original site.",
           },
           {
-            type: "images",
+            type: "gallery",
             images: [
-              "/archive/diagram01.png",
-              "/archive/diagram02.png",
-              "/archive/diagram03.png",
+              {
+                src: "/archive/diagram02.png",
+                alt: "Recreated Diagram feature grid, with one card per AI tool",
+                width: 1194,
+                height: 1136,
+              },
+              {
+                src: "/archive/diagram03.png",
+                alt: "Recreated Genius product page and its feature cards",
+                width: 1566,
+                height: 1298,
+              },
             ],
           },
         ],

@@ -230,14 +230,18 @@ export const works: Work[] = [
     tag: "UX & Technology Trainer",
     metaLine1: "UX & Technology Trainer · ITM Business School",
     metaLine2: "January 2025 — February 2025",
+    story: {
+      facts: [
+        { label: "Role", value: "UX & Technology Trainer" },
+        { label: "When", value: "January 2025 — February 2025" },
+        { label: "Taught", value: "UI/UX and Figma, data science, Git and GitHub, command-line workflows, scalable storage, and no-code tools" },
+      ],
+      stats: [{ value: "70+", label: "MBA students trained" }],
+    },
     intro: [
       {
         type: "p",
         text: "I trained 70+ MBA students in UI/UX and Figma, data science, Git and GitHub, command-line workflows, scalable storage, and no-code tools.",
-      },
-      {
-        type: "p",
-        text: "I didn't teach UX as “making screens look good.” I taught the thinking behind a product.",
       },
     ],
     sections: [
@@ -261,6 +265,10 @@ export const works: Work[] = [
             type: "p",
             text: "It also made me better at explaining technical and design ideas simply.",
           },
+          {
+            type: "quote",
+            text: "I didn't teach UX as “making screens look good.” I taught the thinking behind a product.",
+          },
         ],
       },
     ],
@@ -273,6 +281,14 @@ export const works: Work[] = [
     tag: "UX & Product Intern",
     metaLine1: "UX & Product Intern · LetsUpgrade.in",
     metaLine2: "December 2024",
+    story: {
+      facts: [
+        { label: "Role", value: "UX & Product Intern" },
+        { label: "When", value: "December 2024" },
+        { label: "Worked On", value: "UX research, content flow, and engagement" },
+      ],
+      stats: [{ value: "1M+", label: "Users on 12thClass.com, the student platform I worked on" }],
+    },
     intro: [
       {
         type: "p",
@@ -286,6 +302,17 @@ export const works: Work[] = [
           {
             type: "p",
             text: "With that many students, getting people in wasn't the hard part. Helping them find the right information fast, and keep going without friction, was.",
+          },
+          {
+            type: "gallery",
+            images: [
+              {
+                src: "/works/letsupgrade/hover.jpg",
+                alt: "12thClass.com homepage, offering free question papers, solutions, and entrance exam prep",
+                width: 800,
+                height: 439,
+              },
+            ],
           },
         ],
       },

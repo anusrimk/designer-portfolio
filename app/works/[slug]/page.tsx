@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import CaseStudyLayout from "@/components/CaseStudyLayout";
 import CaseStudyStory from "@/components/CaseStudyStory";
 import { works, getWork } from "@/lib/works";
 
@@ -31,18 +30,13 @@ export default async function WorkDetailPage({
   const work = getWork(slug);
   if (!work) notFound();
 
-  if (work.story) {
-    const next = works[(works.indexOf(work) + 1) % works.length];
-    return (
-      <CaseStudyStory
-        item={work}
-        story={work.story}
-        backHref="/#works"
-        backLabel="← Works"
-        next={{ name: next.name, tag: next.tag, href: `/works/${next.slug}` }}
-      />
-    );
-  }
-
-  return <CaseStudyLayout item={work} backHref="/#works" backLabel="← Works" />;
+  const next = works[(works.indexOf(work) + 1) % works.length];
+  return (
+    <CaseStudyStory
+      item={work}
+      backHref="/#works"
+      backLabel="← Works"
+      next={{ name: next.name, tag: next.tag, href: `/works/${next.slug}` }}
+    />
+  );
 }

@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import CaseStudyLayout from "@/components/CaseStudyLayout";
 import CaseStudyStory from "@/components/CaseStudyStory";
 import { archiveItems, getArchiveItem } from "@/lib/archive";
 
@@ -31,18 +30,13 @@ export default async function ProjectDetailPage({
   const item = getArchiveItem(slug);
   if (!item) notFound();
 
-  if (item.story) {
-    const next = archiveItems[(archiveItems.indexOf(item) + 1) % archiveItems.length];
-    return (
-      <CaseStudyStory
-        item={item}
-        story={item.story}
-        backHref="/#archive"
-        backLabel="← Archive"
-        next={{ name: next.name, tag: next.tag, href: `/project/${next.slug}` }}
-      />
-    );
-  }
-
-  return <CaseStudyLayout item={item} backHref="/#archive" backLabel="← Archive" />;
+  const next = archiveItems[(archiveItems.indexOf(item) + 1) % archiveItems.length];
+  return (
+    <CaseStudyStory
+      item={item}
+      backHref="/#archive"
+      backLabel="← Archive"
+      next={{ name: next.name, tag: next.tag, href: `/project/${next.slug}` }}
+    />
+  );
 }

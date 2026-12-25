@@ -2,7 +2,6 @@ import Image from "next/image";
 import GridOverlay from "@/components/GridOverlay";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import CaseStudyBlock from "@/components/CaseStudyBlock";
 import StoryGallery from "@/components/StoryGallery";
 import StoryReveal from "@/components/StoryReveal";
 import type { CaseStudy, WorkBlock } from "@/lib/case-study";
@@ -56,30 +55,32 @@ function StoryBlock({ block }: { block: WorkBlock }) {
       return <StoryGallery images={block.images} />;
     case "list":
       return (
-        <ul className="story-list">
+        <ul
+          className={`story-list${
+            block.items.every((item) => item.length < 40) ? " story-list--short" : ""
+          }`}
+        >
           {block.items.map((item) => (
             <li key={item} data-reveal>{item}</li>
           ))}
         </ul>
       );
-    default:
-      return <CaseStudyBlock block={block} />;
   }
 }
 
 export default function CaseStudyStory({
   item,
-  story,
   backHref,
   backLabel,
   next,
 }: {
   item: CaseStudy;
-  story: NonNullable<CaseStudy["story"]>;
   backHref: string;
   backLabel: string;
-  next?: { name: string; tag: string; href: string };
+  next: { name: string; tag: string; href: string };
 }) {
+  const { story } = item;
+
   return (
     <>
       <GridOverlay />
@@ -87,7 +88,7 @@ export default function CaseStudyStory({
       <StoryReveal />
       <main className={`story${story.cover ? "" : " story--type"}`}>
         <header className="story-hero">
-          <a href={backHref} className="work-detail-back">
+          <a href={backHref} className="story-back">
             {backLabel}
           </a>
           <h1 className="story-title">{item.name}</h1>
@@ -144,15 +145,13 @@ export default function CaseStudyStory({
           </section>
         ))}
 
-        {next && (
-          <a href={next.href} className="story-next">
-            <span className="story-next-label">Next Project</span>
-            <span className="story-next-name">
-              {next.name} <span className="story-next-arrow" aria-hidden="true">→</span>
-            </span>
-            <span className="story-next-tag">{next.tag}</span>
-          </a>
-        )}
+        <a href={next.href} className="story-next">
+          <span className="story-next-label">Next Project</span>
+          <span className="story-next-name">
+            {next.name} <span className="story-next-arrow" aria-hidden="true">→</span>
+          </span>
+          <span className="story-next-tag">{next.tag}</span>
+        </a>
       </main>
       <Footer />
     </>

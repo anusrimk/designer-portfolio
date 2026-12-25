@@ -10,9 +10,6 @@ export type WorkBlock =
   | { type: "quote"; text: string }
   | { type: "list"; items: string[] }
   | { type: "flow"; steps: string[] }
-  | { type: "images"; images: string[] }
-  | { type: "placeholders"; items: { label: string; caption: string }[] }
-  // Story layout only
   | { type: "contrast"; items: { label: string; text: string }[] }
   | { type: "questions"; items: string[] }
   | { type: "gallery"; images: StoryImage[] };
@@ -33,8 +30,8 @@ export type CaseStudy = {
   metaLine2: string;
   intro: WorkBlock[];
   sections: WorkSection[];
-  /** Set this to use the editorial layout (components/CaseStudyStory.tsx). */
-  story?: {
+  /** The page opening, above the intro. */
+  story: {
     /** `position` is a CSS object-position, for choosing what the crop keeps. */
     cover?: StoryImage & { position?: string };
     facts: { label: string; value: string }[];

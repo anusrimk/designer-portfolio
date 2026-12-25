@@ -5,13 +5,12 @@ import Image from "next/image";
 import Lightbox from "@/components/Lightbox";
 import type { StoryImage } from "@/lib/case-study";
 
-// One image fills the width. With two, the first is twice as wide, so put the
-// strongest and sharpest one first.
+// One image fills the width; two sit side by side as an even pair.
 export default function StoryGallery({ images }: { images: StoryImage[] }) {
   const [open, setOpen] = useState<StoryImage | null>(null);
   const onClose = useCallback(() => setOpen(null), []);
   const sizes =
-    images.length === 1 ? "100vw" : "(max-width: 768px) 100vw, 66vw";
+    images.length === 1 ? "100vw" : "(max-width: 768px) 100vw, 50vw";
 
   return (
     <div className="story-gallery">

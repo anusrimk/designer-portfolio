@@ -1349,11 +1349,9 @@ html[data-theme="dark"] .theme-toggle-rays {
 .story-section > .story-gallery {
   grid-column: 1 / -1;
   display: flex;
-  align-items: flex-end;
   gap: var(--sp-4);
   margin-top: var(--sp-12);
 }
-.story-gallery-item:first-child { flex-grow: 2; }
 .story-gallery-item {
   flex: 1 1 0;
   min-width: 0;
@@ -1366,6 +1364,12 @@ html[data-theme="dark"] .theme-toggle-rays {
   width: 100%;
   height: auto;
   transition: transform 500ms var(--ease-out);
+}
+/* A pair is cropped to one shape so the edges line up; the lightbox shows
+   each image whole */
+@media (min-width: 769px) {
+  .story-gallery-item:not(:only-of-type) { aspect-ratio: 8 / 7; }
+  .story-gallery-item:not(:only-of-type) img { height: 100%; object-fit: cover; }
 }
 .story-gallery-item:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) {
@@ -1425,7 +1429,7 @@ html[data-theme="dark"] .theme-toggle-rays {
   .story-section > h2 { margin-bottom: var(--sp-3); }
   .story-section > .story-contrast { grid-template-columns: 1fr; }
   .story-contrast h3 { margin-bottom: var(--sp-4); }
-  .story-section > .story-gallery { flex-direction: column; align-items: stretch; }
+  .story-section > .story-gallery { flex-direction: column; }
   .story-gallery-item { flex: none; }
 }
 

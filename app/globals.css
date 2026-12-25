@@ -11,6 +11,9 @@
   --text-light: #F0ECE6;
   --grid-line: rgba(26, 18, 8, 0.07);
   --grid-line-dark: rgba(240, 236, 230, 0.07);
+  --watermark: rgba(26, 18, 8, 0.32);
+  --surface: rgba(26, 18, 8, 0.07);         /* image placeholders */
+  --works-shadow: rgba(26, 18, 8, 0.08);
   --accent-green: #5CDB6A;
   --font-serif: var(--font-playfair);
   --font-sans: var(--font-inter);
@@ -49,6 +52,24 @@
   --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);    /* entrances, hovers, UI response */
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);   /* on-screen movement */
 }
+
+/* ─── Dark theme ─── */
+/* data-theme is set by lib/theme.ts. Archive, About and the footer are dark in
+   both themes. "only" stops browsers recolouring the light theme themselves. */
+html { color-scheme: only light; }
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #2B2824;
+  --text: #FFFDF5;
+  --text-muted: #B8AB94;
+  --grid-line: rgba(240, 236, 230, 0.07);
+  --watermark: rgba(240, 236, 230, 0.2);
+  --surface: rgba(240, 236, 230, 0.07);
+  --works-shadow: rgba(0, 0, 0, 0.3);
+}
+html[data-theme-switching] *,
+html[data-theme-switching] *::before,
+html[data-theme-switching] *::after { transition: none !important; }
 
 /* ─── Page transitions ─── */
 /* Crossfade between pages. Browsers without support just navigate. */
@@ -212,14 +233,33 @@ body.on-dark .grid-col { border-color: var(--grid-line-dark); }
 @media (hover: hover) and (pointer: fine) {
   .nav-link-item:hover span { transform: translateY(-100%); }
 }
-.nav-status {
-  font-size: var(--type-sm);
-  display: flex;
-  align-items: center;
-  gap: var(--sp-1);
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: -11px; /* lines the 18px icon up with the page edge */
   opacity: 0.7;
+  transition: opacity 0.2s, transform 160ms var(--ease-out);
 }
-.nav-asterisk { color: var(--accent-green); }
+.theme-toggle:focus-visible { opacity: 1; outline: 2px solid currentColor; outline-offset: -4px; border-radius: 50%; }
+.theme-toggle:active { transform: scale(0.95); }
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover { opacity: 1; }
+}
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Shows the theme you'd switch to */
+.theme-toggle-sun,
+html[data-theme="dark"] .theme-toggle-moon { display: none; }
+html[data-theme="dark"] .theme-toggle-sun { display: block; }
 
 /* ─── Hero ─── */
 .hero {
@@ -361,7 +401,7 @@ body.on-dark .grid-col { border-color: var(--grid-line-dark); }
   overflow: hidden;
   margin-top: -60px;
   border-radius: 24px 24px 0 0;
-  box-shadow: 0 -16px 48px rgba(26, 18, 8, 0.08);
+  box-shadow: 0 -16px 48px var(--works-shadow);
   background: var(--bg);
 }
 .works-watermark {
@@ -373,7 +413,7 @@ body.on-dark .grid-col { border-color: var(--grid-line-dark); }
   font-weight: 700;
   font-size: var(--type-watermark);
   color: transparent;
-  -webkit-text-stroke: 1px rgba(26, 18, 8, 0.32);
+  -webkit-text-stroke: 1px var(--watermark);
   pointer-events: none;
   user-select: none;
   will-change: transform;
@@ -437,7 +477,7 @@ body.on-dark .grid-col { border-color: var(--grid-line-dark); }
   width: 180px;
   height: 100px;
   border-radius: 4px;
-  background: rgba(26, 18, 8, 0.08);
+  background: var(--surface);
   opacity: 0;
   transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
   pointer-events: none;
@@ -1204,7 +1244,7 @@ body.on-dark .grid-col { border-color: var(--grid-line-dark); }
 .work-detail-placeholder-box {
   width: 100%;
   aspect-ratio: 4/3;
-  background: rgba(26, 18, 8, 0.06);
+  background: var(--surface);
   border-radius: 4px;
   display: flex;
   align-items: center;
@@ -1315,6 +1355,7 @@ body.on-dark .grid-col { border-color: var(--grid-line-dark); }
   .works-row-name,
   .works-row-thumb,
   .work-detail-image-btn { transition-property: opacity, outline-color; }
+  .theme-toggle:active { transform: none; }
   .nav-link-item:hover span,
   .works-row:hover .works-row-num,
   .works-row:hover .works-row-name,

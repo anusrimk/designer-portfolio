@@ -45,6 +45,7 @@ lib/
   archive.ts            Archive content
   case-study.ts         Shared case study types
   cursor-preference.ts  Saved "Use default cursor" choice
+  theme.ts              Light/dark theme: system default, saved choice
   smooth-scroll.ts      Access to the site-wide Lenis instance
 public/
   works/<slug>/         Selected Works images
@@ -67,6 +68,12 @@ Case studies are plain data. No component changes are needed to edit or add one.
 ### Writing copy
 
 Follow [`VOICE.md`](VOICE.md): designer-first positioning, results first, specific and in first person, British spelling, and no invented metrics. It ends with a prompt you can paste into Claude or ChatGPT.
+
+## Theme
+
+- Follows the visitor's system setting until they use the sun/moon button in the navbar. Their choice is then saved in the browser (`lib/theme.ts`).
+- Dark colours are token overrides under `html[data-theme="dark"]` in `app/globals.css`. Use the tokens for anything on a light section, so it works in both themes.
+- The Archive, About, "Worked with" and footer sections are dark in both themes.
 
 ## Motion
 

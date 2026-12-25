@@ -3,6 +3,7 @@ import { Playfair_Display, Outfit } from "next/font/google";
 import CustomCursor from "@/components/CustomCursor";
 import SmoothScroll from "@/components/SmoothScroll";
 import { cursorPreferenceScript } from "@/lib/cursor-preference";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -33,14 +34,14 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    // The inline script may set data-cursor on <html> before React hydrates
+    // The inline script sets data-theme and data-cursor on <html> before React hydrates
     <html
       lang="en"
       className={`${playfair.variable} ${outfit.variable}`}
       suppressHydrationWarning
     >
       <body>
-        <script dangerouslySetInnerHTML={{ __html: cursorPreferenceScript }} />
+        <script dangerouslySetInnerHTML={{ __html: `${themeScript};${cursorPreferenceScript}` }} />
         <CustomCursor />
         <SmoothScroll />
         {children}

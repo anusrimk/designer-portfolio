@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Nav() {
   const pathname = usePathname();
@@ -23,9 +24,7 @@ export default function Nav() {
           </a>
         ))}
       </div>
-      <div className="nav-status">
-        <span className="nav-asterisk">✳</span> Open to work
-      </div>
+      <ThemeToggle />
     </nav>
   );
 }

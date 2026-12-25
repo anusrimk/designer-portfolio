@@ -14,6 +14,7 @@ export type WorkBlock =
   | { type: "placeholders"; items: { label: string; caption: string }[] }
   // Story layout only
   | { type: "contrast"; items: { label: string; text: string }[] }
+  | { type: "questions"; items: string[] }
   | { type: "gallery"; images: StoryImage[] };
 
 export type WorkSection = {
@@ -34,7 +35,8 @@ export type CaseStudy = {
   sections: WorkSection[];
   /** Set this to use the editorial layout (components/CaseStudyStory.tsx). */
   story?: {
-    cover?: StoryImage;
+    /** `position` is a CSS object-position, for choosing what the crop keeps. */
+    cover?: StoryImage & { position?: string };
     facts: { label: string; value: string }[];
     stats?: { value: string; label: string }[];
   };

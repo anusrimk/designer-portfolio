@@ -36,6 +36,22 @@ function StoryBlock({ block }: { block: WorkBlock }) {
           ))}
         </div>
       );
+    case "questions":
+      return (
+        <ol className="story-questions">
+          {block.items.map((item) => (
+            <li key={item} data-reveal>{item}</li>
+          ))}
+        </ol>
+      );
+    case "flow":
+      return (
+        <ol className="story-flow" data-reveal>
+          {block.steps.map((step, i) => (
+            <li key={step} style={{ "--i": i } as React.CSSProperties}>{step}</li>
+          ))}
+        </ol>
+      );
     case "gallery":
       return <StoryGallery images={block.images} />;
     case "list":
@@ -69,7 +85,7 @@ export default function CaseStudyStory({
       <GridOverlay />
       <Nav />
       <StoryReveal />
-      <main className="story">
+      <main className={`story${story.cover ? "" : " story--type"}`}>
         <header className="story-hero">
           <a href={backHref} className="work-detail-back">
             {backLabel}
@@ -86,7 +102,10 @@ export default function CaseStudyStory({
         </header>
 
         {story.cover && (
-          <div className="story-cover">
+          <div
+            className="story-cover"
+            style={{ "--ratio": story.cover.width / story.cover.height } as React.CSSProperties}
+          >
             <Image
               src={story.cover.src}
               alt={story.cover.alt}
@@ -94,6 +113,7 @@ export default function CaseStudyStory({
               sizes="100vw"
               loading="eager"
               fetchPriority="high"
+              style={{ objectPosition: story.cover.position }}
             />
           </div>
         )}

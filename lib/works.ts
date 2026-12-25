@@ -12,6 +12,16 @@ export const works: Work[] = [
     tag: "UI/UX Designer",
     metaLine1: "UI/UX Designer · JavaScript Mumbai",
     metaLine2: "March 2026 — Present",
+    story: {
+      facts: [
+        { label: "Role", value: "UI/UX Designer" },
+        { label: "When", value: "March 2026 — Present" },
+        { label: "Worked On", value: "Website, visual system, and campaigns" },
+      ],
+      stats: [
+        { value: "700+", label: "Registrations in a single week, from one of the campaigns I designed" },
+      ],
+    },
     intro: [
       {
         type: "p",
@@ -48,16 +58,6 @@ export const works: Work[] = [
             type: "flow",
             steps: ["Persona", "Goals", "Pain Points", "Journey", "Technical Flow", "Interface"],
           },
-          {
-            type: "images",
-            images: [
-              "/works/javascript-mumbai/01.jpg",
-              "/works/javascript-mumbai/02.jpg",
-              "/works/javascript-mumbai/03.jpg",
-              "/works/javascript-mumbai/04.jpg",
-              "/works/javascript-mumbai/05.jpg",
-            ],
-          },
         ],
       },
       {
@@ -75,6 +75,17 @@ export const works: Work[] = [
           {
             type: "p",
             text: "I built the website and its design system, and designed the campaign assets behind 700+ registrations in a single week.",
+          },
+          {
+            type: "gallery",
+            images: [
+              {
+                src: "/works/javascript-mumbai/hover.jpg",
+                alt: "JS Community India artwork reading “Mumbai Meetup”",
+                width: 800,
+                height: 458,
+              },
+            ],
           },
         ],
       },

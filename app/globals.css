@@ -863,9 +863,12 @@ body.on-dark .grid-col { border-color: var(--grid-line-dark); }
   white-space: nowrap;
   margin: 0 calc(var(--pad-x) * -1);
   line-height: 1;
-  will-change: letter-spacing;
   letter-spacing: -4px;
   contain: layout style;
+}
+.footer-giant-char {
+  display: inline-block;
+  white-space: pre; /* keeps the space between the names */
 }
 .footer-bar {
   display: flex;

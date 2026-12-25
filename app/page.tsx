@@ -256,21 +256,20 @@ export default function Home() {
           },
         });
 
-        // ── Footer giant name letter-spacing on scroll ──
-        const nameProxy = { letterSpacing: -4 };
-        gsap.to(nameProxy, {
-          letterSpacing: 2,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".footer",
-            start: "top bottom",
-            end: "top top",
-            scrub: true,
-            onUpdate: () => {
-              const el = document.getElementById("footer-giant-name");
-              if (el) el.style.letterSpacing = `${nameProxy.letterSpacing}px`;
+        // ── Footer giant name: letters spread apart on scroll ──
+        // Moves each letter instead of animating letter-spacing, which would
+        // force layout on every scroll update. Desktop only.
+        mm.add("(min-width: 1025px)", () => {
+          gsap.to(".footer-giant-char", {
+            x: (i: number) => i * 6,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".footer",
+              start: "top bottom",
+              end: "bottom bottom",
+              scrub: true,
             },
-          },
+          });
         });
       });
 

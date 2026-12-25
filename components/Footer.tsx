@@ -37,8 +37,11 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="footer-giant-name" id="footer-giant-name">
-        Anusri Karmokar
+      {/* Decorative: the name is repeated as text in the footer bar */}
+      <div className="footer-giant-name" aria-hidden="true">
+        {"Anusri Karmokar".split("").map((ch, i) => (
+          <span key={i} className="footer-giant-char">{ch}</span>
+        ))}
       </div>
 
       <div className="footer-bar">

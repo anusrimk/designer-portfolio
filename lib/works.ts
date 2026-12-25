@@ -88,6 +88,29 @@ export const works: Work[] = [
     tag: "UI/UX Lead",
     metaLine1: "UI/UX Lead · Winvesta",
     metaLine2: "May 2025 — December 2025",
+    story: {
+      cover: {
+        src: "/works/winvesta/final-01.jpg",
+        alt: "Winvesta homepage with a glowing globe under the line “The only platform for all your cross border money”",
+        width: 1600,
+        height: 1419,
+      },
+      facts: [
+        { label: "Role", value: "UI/UX Lead" },
+        { label: "When", value: "May 2025 — December 2025" },
+        {
+          label: "Worked On",
+          value: "Cross-border payments, onboarding, funding, invoicing, investments, and internal tools",
+        },
+      ],
+      stats: [
+        { value: "15+", label: "Product features designed" },
+        {
+          value: "$1.2M+",
+          label: "Processed by Winvesta Global Payments, a product whose UI revamp I worked on",
+        },
+      ],
+    },
     intro: [
       {
         type: "p",
@@ -120,21 +143,16 @@ export const works: Work[] = [
             text: "I started with the problem, not the screen. In FigJam, I mapped who the customers were, what they were trying to do, where the existing journeys broke down, and what a better journey looked like, along with the edge cases, technical constraints, and product dependencies that shaped what we could build.",
           },
           {
-            type: "p",
-            text: "Mapping the old onboarding made one thing obvious: the friction was predictable, and most of it didn't need to be there. Much of the process ran manually behind the scenes, creating engineering and operations work that shouldn't have existed.",
-          },
-          {
-            type: "p",
-            text: "So I redesigned the flow around how quickly someone wants to get into the app, while keeping every compliance check a fintech product needs. Onboarding got quicker.",
-          },
-          {
-            type: "images",
-            images: [
-              "/works/winvesta/01.jpg",
-              "/works/winvesta/02.jpg",
-              "/works/winvesta/03.jpg",
-              "/works/winvesta/04.jpg",
-              "/works/winvesta/05.jpg",
+            type: "contrast",
+            items: [
+              {
+                label: "What I Found",
+                text: "Mapping the old onboarding made one thing obvious: the friction was predictable, and most of it didn't need to be there. Much of the process ran manually behind the scenes, creating engineering and operations work that shouldn't have existed.",
+              },
+              {
+                label: "What I Changed",
+                text: "So I redesigned the flow around how quickly someone wants to get into the app, while keeping every compliance check a fintech product needs. Onboarding got quicker.",
+              },
             ],
           },
         ],
@@ -156,10 +174,20 @@ export const works: Work[] = [
             text: "Once the journey held up, I turned it into high-fidelity screens built on the product's existing design system.",
           },
           {
-            type: "images",
+            type: "gallery",
             images: [
-              "/works/winvesta/final-01.jpg",
-              "/works/winvesta/final-02.jpg",
+              {
+                src: "/works/winvesta/final-02.jpg",
+                alt: "Winvesta feature carousel, open on a card about collecting international payments",
+                width: 1600,
+                height: 1394,
+              },
+              {
+                src: "/works/winvesta/hover.jpg",
+                alt: "Winvesta page for investing in US stocks from India, with the app on a phone",
+                width: 800,
+                height: 438,
+              },
             ],
           },
         ],

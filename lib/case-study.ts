@@ -1,10 +1,20 @@
+export type StoryImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type WorkBlock =
   | { type: "p"; text: string }
   | { type: "quote"; text: string }
   | { type: "list"; items: string[] }
   | { type: "flow"; steps: string[] }
   | { type: "images"; images: string[] }
-  | { type: "placeholders"; items: { label: string; caption: string }[] };
+  | { type: "placeholders"; items: { label: string; caption: string }[] }
+  // Story layout only
+  | { type: "contrast"; items: { label: string; text: string }[] }
+  | { type: "gallery"; images: StoryImage[] };
 
 export type WorkSection = {
   heading: string;
@@ -22,4 +32,10 @@ export type CaseStudy = {
   metaLine2: string;
   intro: WorkBlock[];
   sections: WorkSection[];
+  /** Set this to use the editorial layout (components/CaseStudyStory.tsx). */
+  story?: {
+    cover?: StoryImage;
+    facts: { label: string; value: string }[];
+    stats?: { value: string; label: string }[];
+  };
 };

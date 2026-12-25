@@ -60,6 +60,7 @@ Case studies are plain data. No component changes are needed to edit or add one.
 
 - **Selected Works**: `lib/works.ts`. **Archive**: `lib/archive.ts`. Both use the `CaseStudy` type in `lib/case-study.ts`.
 - Each case study has an `intro` and a list of `sections`. Sections are made of blocks: `p`, `quote`, `list`, `flow` (steps joined by arrows), `images` (a grid that opens in a lightbox) and `placeholders`.
+- **Story layout**: add a `story` field (cover, facts, headline numbers) and the case study uses the editorial layout in `components/CaseStudyStory.tsx`. Quotes become full-width statements, and two more blocks are available: `contrast` (two panels, e.g. found / changed) and `gallery` (large images, sharpest first). Winvesta uses it; the rest still use `CaseStudyLayout.tsx`.
 - Put images in `public/works/<slug>/` or `public/archive/` and reference them from the root, e.g. `"/archive/banking01.png"`. An optional `thumb` on a Selected Works item shows on hover in the homepage list.
 - The Archive is designed for **exactly four cards** (positions are set per card in `globals.css`, `.archive-item--1` to `--4`).
 - **Renaming a slug changes the URL.** Add a redirect from the old path in `next.config.ts` so shared links keep working.
